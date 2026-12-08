@@ -1,0 +1,11 @@
+import '../env.js';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { openDb } from '../db.js';
+import { seed } from '../seed.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const file = process.env.DB_PATH || path.join(root, 'server/data/faed.db');
+const db = openDb(file);
+seed(db);
+const c = (t) => db.prepare(`SELECT count(*) n FROM ${t}`).get().n;
+console.log(`تمت تهيئة ${file}\n  منشآت: ${c('organizations')} | عروض: ${c('listings')} | طلبات: ${c('orders')} | محادثات: ${c('conversations')}`);

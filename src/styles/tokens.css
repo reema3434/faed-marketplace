@@ -1,0 +1,14 @@
+:root {
+  --navy: #12355B;
+  --blue: #3F6C9E;
+  --bg: #F4F6F9;
+  --ink: #0E1A2B;
+  --orange: #FF7A1A;
+  --card: #FFFFFF;
+  --line: #E1E6EE;
+  --muted: #5B6B80;
+  --ok: #1E7A4C;
+  --bad: #C23B3B;
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  color-scheme: light;
+}
